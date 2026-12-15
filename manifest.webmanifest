@@ -1,0 +1,18 @@
+{
+  "name": "برنامه‌ریز ۳ ماهه پرایس اکشن البروکس",
+  "short_name": "البروکس ۹۰ روز",
+  "description": "برنامه کامل ۳ ماهه یادگیری، تمرین روی چارت، فلش‌کارت، آزمون و ژورنال دوره ۱۹۱ ویدیویی پرایس اکشن البروکس.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

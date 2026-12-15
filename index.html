@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="البروکس ۹۰ روز">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>برنامه‌ریز ۳ ماهه پرایس اکشن البروکس (۱۹۱ درس)</title>
+<style>
+  :root{
+    --bg:#f1f5f9; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+    --navy:#0f172a; --navy2:#1e293b; --brand:#0d9488; --brand-soft:#ccfbf1;
+    --green:#059669; --green-bg:#d1fae5; --red:#e11d48; --red-bg:#ffe4e6;
+    --gold:#d97706; --gold-bg:#fef3c7; --blue:#0284c7; --blue-bg:#e0f2fe;
+    --radius:16px; --shadow:0 2px 12px rgba(15,23,42,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3,p{margin:0}
+  .hidden{display:none!important}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+
+  .topbar{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top));box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .top-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-weight:800;font-size:1.05em;display:flex;align-items:center;gap:8px}
+  .pill-top{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px;font-size:.78em;font-weight:700;color:#fbbf24}
+
+  main{max-width:720px;margin:0 auto;padding:14px 14px 105px}
+  .view{display:none}
+  .view.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{flex:1;max-width:144px;border:0;background:none;padding:7px 2px 9px;font-size:.72em;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tabbar button span{font-size:1.45em;line-height:1.1}
+  .tabbar button.active{color:var(--brand);font-weight:800}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px;margin-bottom:13px}
+  .muted{color:var(--muted)}
+  .small{font-size:.84em}
+
+  .hero{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .hero h1{font-size:1.22em;margin-bottom:3px}
+  .stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+  .st-box{background:rgba(255,255,255,.11);border-radius:12px;padding:8px 4px;text-align:center}
+  .st-box b{display:block;font-size:1.15em}
+  .st-box small{font-size:.72em;opacity:.88}
+  .pbar{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:12px}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#fbbf24);border-radius:99px;transition:width .3s}
+  .pbar.light{background:#e2e8f0;height:7px}
+  .pbar.light i{background:var(--brand)}
+
+  .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-weight:700;font-size:.9em;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+  .btn.green{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.soft{background:var(--brand-soft);border-color:#99f6e4;color:#0f766e}
+  .btn.sm{padding:6px 10px;font-size:.82em;border-radius:10px}
+  .btn.big{width:100%;padding:12px 16px}
+  .btn.danger{background:var(--red-bg);border-color:#fecdd3;color:var(--red)}
+
+  .badge{display:inline-block;font-size:.74em;font-weight:700;padding:3px 9px;border-radius:999px;background:#e2e8f0;color:var(--ink);white-space:nowrap}
+  .badge.green{background:var(--green-bg);color:var(--green)}
+  .badge.gold{background:var(--gold-bg);color:#92400e}
+  .badge.blue{background:var(--blue-bg);color:#0369a1}
+  .badge.red{background:var(--red-bg);color:var(--red)}
+
+  .mission{border-inline-start:5px solid var(--brand)}
+  .mission.drill{border-inline-start-color:var(--blue)}
+  .mission.rest{border-inline-start-color:var(--gold);background:#fffbeb}
+  .day-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+
+  .lesson-item{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:9px;background:#f8fafc}
+  .lesson-item.done{background:#f0fdf4;border-color:#86efac}
+  .l-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .l-checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .ck{border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:5px 9px;font-size:.8em;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+  .ck.on{background:var(--green);border-color:var(--green);color:#fff}
+  .note-area{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.86em;min-height:68px;background:#fff;resize:vertical}
+
+  .drill-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:13px;padding:11px 13px;margin-top:10px;font-size:.88em}
+  .warn-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:10px 13px;margin-top:8px;font-size:.86em}
+
+  /* Study Timer */
+  .timer-box{background:var(--navy);color:#fff;border-radius:16px;padding:14px;margin-bottom:13px}
+  .timer-disp{font-size:2.2em;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;letter-spacing:1px;margin:4px 0}
+  .timer-presets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+  .timer-presets button{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:5px 11px;font-size:.78em;font-weight:700}
+  .timer-presets button.on{background:#14b8a6;border-color:#14b8a6;color:#042f2e}
+  .timer-ctl{display:flex;gap:8px;justify-content:center}
+
+  /* Chapters & 191 lessons */
+  .search{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:10px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.82em;font-weight:700}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  details.ch{background:#fff;border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden;border:2px solid transparent}
+  details.ch.current{border-color:var(--brand)}
+  details.ch summary{list-style:none;padding:13px 15px;cursor:pointer;display:flex;align-items:center;gap:10px}
+  details.ch summary::-webkit-details-marker{display:none}
+  details.ch summary::after{content:"▾";margin-inline-start:auto;color:var(--muted)}
+  details.ch[open] summary::after{transform:rotate(180deg)}
+  .ch-body{padding:0 14px 14px}
+
+  /* Subtabs, Flashcards, Quiz */
+  .subtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:13px}
+  .subtabs button{border:0;background:none;border-radius:10px;padding:8px 4px;font-size:.82em;font-weight:700;color:var(--muted)}
+  .subtabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+  .fcard{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:24px 18px;min-height:220px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid var(--line);cursor:pointer;margin-bottom:12px}
+  .fcard-en{font-size:1.3em;font-weight:800;color:var(--navy);margin:6px 0}
+  .fcard-back{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);width:100%;text-align:right;font-size:.94em}
+
+  .qopt{width:100%;text-align:start;background:#fff;border:2px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;font-weight:600}
+  .qopt.good{background:var(--green-bg);border-color:var(--green)}
+  .qopt.bad{background:var(--red-bg);border-color:var(--red)}
+
+  /* Calculator */
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .field label{display:block;font-size:.82em;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:#f8fafc}
+  .eq-res{border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+  .eq-res.pos{background:var(--green-bg);border:2px solid var(--green);color:#065f46}
+  .eq-res.neg{background:var(--red-bg);border:2px solid var(--red);color:#9f1239}
+  .chk-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .chk-row:last-child{border-bottom:0}
+  .chk-row input{width:20px;height:20px;accent-color:var(--brand);flex:none;margin-top:2px}
+
+  /* Week strip */
+  .weeks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;margin-top:10px}
+  .w-tile{border:1px solid var(--line);background:#f8fafc;border-radius:12px;padding:8px 6px;text-align:center;font-size:.78em}
+  .w-tile.now{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+  .w-tile.done{border-color:var(--green);background:var(--green-bg)}
+
+  .j-row{border-bottom:1px solid var(--line);padding:10px 0}
+  .j-row:last-child{border-bottom:0}
+  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:12px;font-size:.86em;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-in">
+    <div class="brand">📈 برنامه‌ریز البروکس (۱۹۱ درس)</div>
+    <div class="pill-top" id="top-pill">۹۰ روز تا تسلط</div>
+  </div>
+</header>
+
+<main>
+  <section id="view-today" class="view active"></section>
+  <section id="view-lessons" class="view"></section>
+  <section id="view-practice" class="view"></section>
+  <section id="view-tools" class="view"></section>
+  <section id="view-journal" class="view"></section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-view="today" class="active"><span>📅</span>امروز</button>
+  <button data-view="lessons"><span>📚</span>۱۹۱ درس</button>
+  <button data-view="practice"><span>🧠</span>مرور و آزمون</button>
+  <button data-view="tools"><span>🧮</span>ابزار تریدر</button>
+  <button data-view="journal"><span>📓</span>ژورنال</button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script>
+'use strict';
+const B = window.BROOKS;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('albrooks.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('albrooks.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const nf = x => String(x).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const daysFromNow = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dayKey(d); };
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400); }
+
+/* ================= Persistent State ================= */
+// Default: Lessons 1..54 pre-marked watched so user starts right at Lesson 55!
+function initProgress() {
+  const saved = store.get('prog', null);
+  if (saved) return saved;
+  const p = {};
+  for (let i = 1; i <= 54; i++) p[i] = { w: true, n: false, c: false, note: '' };
+  store.set('prog', p);
+  return p;
+}
+let prog = initProgress();
+let meta = Object.assign({ startDate: dayKey(), streak: 0, lastActive: '', activeDay: 1 }, store.get('meta', {}));
+let fcMem = store.get('fcMem', {}); // { f1: { box, next } }
+let journal = store.get('journal', []); // [{ id, date, lesson, setup, charts, note, rating }]
+let checklist = store.get('checklist', {});
+let openNoteId = null;
+
+// UI transient state
+let lesFilter = 'rem', lesQuery = '';
+let pracSub = 'cards';
+let fcIdx = 0, fcFlipped = false, fcDueOnly = false;
+let quizState = { idx: 0, picked: null, score: 0, done: false };
+let calcState = { prob: 45, risk: 20, reward: 40 };
+
+// Study Timer (Watch 25m / Notes 10m / Chart Drill 20m)
+let timer = { mode: 'watch', total: 25 * 60, left: 25 * 60, running: false, iv: null };
+
+const saveProg = () => store.set('prog', prog);
+const saveMeta = () => store.set('meta', meta);
+const saveFc = () => store.set('fcMem', fcMem);
+const saveJournal = () => store.set('journal', journal);
+const saveChecklist = () => store.set('checklist', checklist);
+
+function getL(id) { return prog[id] || (prog[id] = { w: false, n: false, c: false, note: '' }); }
+function touchStreak() {
+  const today = dayKey(), yest = daysFromNow(-1);
+  if (meta.lastActive !== today) {
+    meta.streak = meta.lastActive === yest ? (meta.streak + 1) : 1;
+    meta.lastActive = today;
+    saveMeta();
+  }
+}
+function watchedCount() { return B.LESSONS.filter(l => prog[l.id] && prog[l.id].w).length; }
+function practicedCount() { return B.LESSONS.filter(l => prog[l.id] && prog[l.id].c).length; }
+function nextUnwatched() { const f = B.LESSONS.find(l => !(prog[l.id] && prog[l.id].w)); return f ? f.id : 191; }
+function totalChartsLogged() { return journal.reduce((a, j) => a + (+j.charts || 0), 0) + practicedCount() * 5; }
+function recommendedDay() {
+  const nxt = nextUnwatched();
+  const found = B.PLAN_90.find(d => d.lessons.includes(nxt));
+  return found ? found.day : 90;
+}
+function dayDone(p) {
+  if (!p.lessons.length) return !!store.get('dayCheck.' + p.day, false);
+  return p.lessons.every(id => prog[id] && prog[id].w);
+}
+
+function beepDone() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = 880; g.gain.setValueAtTime(0.18, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.45);
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.5);
+  } catch (e) {}
+}
+
+function updateTopPill() {
+  const w = watchedCount();
+  $('#top-pill').textContent = `درس ${nf(nextUnwatched())} از ${nf(191)} | ${nf(Math.round(w / 191 * 100))}٪`;
+}
+
+/* ================= Navigation ================= */
+function showView(name) {
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  $$('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  updateTopPill();
+  if (name === 'today') renderToday();
+  if (name === 'lessons') renderLessons();
+  if (name === 'practice') renderPractice();
+  if (name === 'tools') renderTools();
+  if (name === 'journal') renderJournal();
+  window.scrollTo(0, 0);
+}
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) showView(b.dataset.view); });
+
+/* ================= Helper: Render a Lesson Row ================= */
+function renderLessonCard(id) {
+  const l = B.LESSONS[id - 1];
+  const st = getL(id);
+  const fullDone = st.w && st.c;
+  const showNote = openNoteId === id;
+  return `<div class="lesson-item ${fullDone ? 'done' : ''}">
+    <div class="l-head">
+      <div><b>درس ${nf(l.id)}:</b> ${esc(l.title)}</div>
+      <span class="badge ${st.w ? (st.c ? 'green' : 'blue') : ''}">${st.w ? (st.c ? 'مسلط ✓' : 'دیده شد') : 'در انتظار'}</span>
+    </div>
+    <div class="l-checks">
+      <button class="ck ${st.w ? 'on' : ''}" data-ltog="${id}:w">🎥 ویدیو دیدم</button>
+      <button class="ck ${st.n ? 'on' : ''}" data-ltog="${id}:n">📝 خلاصه‌نویسی</button>
+      <button class="ck ${st.c ? 'on' : ''}" data-ltog="${id}:c">📊 ۵ چارت تمرین</button>
+      <button class="ck" data-lnote="${id}">${st.note ? '📌 یادداشت (دارد)' : '✏️ یادداشت'}</button>
+    </div>
+    ${showNote ? `<textarea class="note-area" data-notebox="${id}" placeholder="۳ نکته طلایی این درس را کوتاه بنویس (مثلاً شرط ورود، اشتباه رایج، مثال چارت)...">${esc(st.note)}</textarea>` : ''}
+  </div>`;
+}
+
+/* ================= View 1: Today & 90-Day Plan ================= */
+function renderToday() {
+  const w = watchedCount();
+  const rem = 191 - w;
+  const pct = Math.round(w / 191 * 100);
+  const planDay = B.PLAN_90[Math.min(89, Math.max(0, (meta.activeDay || recommendedDay()) - 1))];
+  const ch = planDay.lessons.length ? B.chapterOf(planDay.lessons[0]) : B.chapterOf(nextUnwatched());
+
+  const startDt = new Date(meta.startDate + 'T12:00:00');
+  const endDt = new Date(startDt); endDt.setDate(endDt.getDate() + 89);
+  const endStr = endDt.toLocaleDateString('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.navigator.standalone && !store.get('hideIos', false);
+
+  let html = '';
+  if (isIOS) {
+    html += `<div class="warn-box" style="margin-bottom:12px;display:flex;justify-content:space-between;gap:8px;align-items:center">
+      <span>📲 <b>نصب روی آیفون:</b> در Safari دکمه Share (□↑) → <b>Add to Home Screen</b> را بزنید.</span>
+      <button class="btn sm" id="hide-ios">✕</button></div>`;
+  }
+
+  html += `<div class="hero">
+    <h1>مسیر ۹۰ روزه تسلط بر البروکس 🎯</h1>
+    <p class="small" style="opacity:.88">شروع از درس ۵۵ تا ۱۹۱ — هدف پایان: <b>${endStr}</b></p>
+    <div class="stats4">
+      <div class="st-box"><b>${nf(w)}/${nf(191)}</b><small>ویدیو دیده‌شده</small></div>
+      <div class="st-box"><b>${nf(rem)}</b><small>ویدیو باقی‌مانده</small></div>
+      <div class="st-box"><b>${nf(totalChartsLogged())}</b><small>چارت تمرین</small></div>
+      <div class="st-box"><b>${nf(meta.streak)} 🔥</b><small>روز پیاپی</small></div>
+    </div>
+    <div class="pbar"><i style="width:${pct}%"></i></div>
+  </div>`;
+
+  // Active Day Mission
+  const typeBadge = { study: '<span class="badge green">روز مطالعه + چارت</span>', drill: '<span class="badge blue">روز ریپلی و آزمون هفتگی</span>', rest: '<span class="badge gold">روز استراحت و مرور</span>' }[planDay.type];
+  html += `<div class="card mission ${planDay.type}">
+    <div class="day-nav">
+      <button class="btn sm" id="d-prev" ${planDay.day <= 1 ? 'disabled' : ''}>→ روز قبل</button>
+      <div style="text-align:center"><b>روز ${nf(planDay.day)} از ${nf(90)}</b> <span class="muted small">(هفته ${nf(planDay.week)})</span></div>
+      <button class="btn sm" id="d-next" ${planDay.day >= 90 ? 'disabled' : ''}>روز بعد ←</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+      <h2 style="font-size:1.05em">${esc(nf(planDay.title))}</h2>
+      ${typeBadge}
+    </div>
+    <p class="small muted">${esc(planDay.task)}</p>
+    ${planDay.lessons.length
+      ? planDay.lessons.map(id => renderLessonCard(id)).join('')
+      : `<div style="margin-top:10px"><button class="btn ${dayDone(planDay) ? 'green' : 'primary'} big" id="d-mark-nonvid">${dayDone(planDay) ? '✅ ماموریت امروز انجام شد' : '✓ ثبت اتمام تمرین / مرور امروز'}</button></div>`
+    }
+    <div class="drill-box">
+      <b>📊 چطور درس امروز را تمرین کنی؟ (${esc(ch.title)}):</b>
+      <p style="margin-top:4px">${esc(ch.practice)}</p>
+    </div>
+    <div class="warn-box"><b>⚠️ اشتباه رایج این فصل:</b> ${esc(ch.mistake)}</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm soft" id="d-jump-cur">📍 برو به روز پیشنهادی (روز ${nf(recommendedDay())})</button>
+      <button class="btn sm" id="d-log-drill">📓 ثبت تمرین چارت در ژورنال</button>
+    </div>
+  </div>`;
+
+  // Study Session Timer
+  const mm = pad(Math.floor(timer.left / 60)), ss = pad(timer.left % 60);
+  html += `<div class="timer-box">
+    <div style="text-align:center;font-size:.86em;opacity:.85">⏱️ تایمر جلسه مطالعه اصولی (فرمول البروکس)</div>
+    <div class="timer-disp ltr" id="t-disp">${nf(mm)}:${nf(ss)}</div>
+    <div class="timer-presets">
+      <button data-tmode="watch:25" class="${timer.mode === 'watch' ? 'on' : ''}">🎥 تماشای ویدیو (۲۵د)</button>
+      <button data-tmode="notes:10" class="${timer.mode === 'notes' ? 'on' : ''}">📝 خلاصه‌نویسی (۱۰د)</button>
+      <button data-tmode="chart:20" class="${timer.mode === 'chart' ? 'on' : ''}">📊 تمرین ۵ چارت (۲۰د)</button>
+    </div>
+    <div class="timer-ctl">
+      <button class="btn primary sm" id="t-toggle">${timer.running ? '⏸ مکث' : '▶ شروع تایمر'}</button>
+      <button class="btn sm" id="t-reset" style="background:rgba(255,255,255,.12);border-color:transparent;color:#fff">↺ ریست</button>
+    </div>
+  </div>`;
+
+  // 13-Week Roadmap Overview
+  html += `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>🗓️ نقشه ۱۳ هفته (۹۰ روز کامل)</b>
+      <small class="muted">برای رفتن به هر هفته کلیک کن</small>
+    </div>
+    <div class="weeks-grid">`;
+  for (let wk = 1; wk <= 13; wk++) {
+    const days = B.PLAN_90.filter(d => d.week === wk);
+    const lIds = days.flatMap(d => d.lessons);
+    const doneW = lIds.length ? lIds.every(id => prog[id] && prog[id].w) : days.every(dayDone);
+    const rangeTxt = lIds.length ? `درس ${nf(lIds[0])}–${nf(lIds[lIds.length - 1])}` : 'جمع‌بندی';
+    html += `<button class="w-tile ${planDay.week === wk ? 'now' : ''} ${doneW ? 'done' : ''}" data-jump-week="${days[0].day}">
+      <div><b>هفته ${nf(wk)}</b> ${doneW ? '✅' : ''}</div>
+      <div class="muted" style="font-size:.88em">${rangeTxt}</div>
+    </button>`;
+  }
+  html += `</div></div>`;
+
+  $('#view-today').innerHTML = html;
+}
+
+$('#view-today').addEventListener('click', e => {
+  if (e.target.closest('#hide-ios')) { store.set('hideIos', true); return renderToday(); }
+  if (e.target.closest('#d-prev')) { meta.activeDay = Math.max(1, (meta.activeDay || 1) - 1); saveMeta(); return renderToday(); }
+  if (e.target.closest('#d-next')) { meta.activeDay = Math.min(90, (meta.activeDay || 1) + 1); saveMeta(); return renderToday(); }
+  if (e.target.closest('#d-jump-cur')) { meta.activeDay = recommendedDay(); saveMeta(); return renderToday(); }
+  if (e.target.closest('#d-log-drill')) return showView('journal');
+  const jw = e.target.closest('[data-jump-week]');
+  if (jw) { meta.activeDay = +jw.dataset.jumpWeek; saveMeta(); return renderToday(); }
+  if (e.target.closest('#d-mark-nonvid')) {
+    const d = meta.activeDay || 1;
+    const cur = !!store.get('dayCheck.' + d, false);
+    store.set('dayCheck.' + d, !cur);
+    if (!cur) touchStreak();
+    return renderToday();
+  }
+  const tm = e.target.closest('[data-tmode]');
+  if (tm) {
+    const [m, mins] = tm.dataset.tmode.split(':');
+    clearInterval(timer.iv); timer.running = false;
+    timer.mode = m; timer.total = +mins * 60; timer.left = timer.total;
+    return renderToday();
+  }
+  if (e.target.closest('#t-toggle')) {
+    if (timer.running) { clearInterval(timer.iv); timer.running = false; }
+    else {
+      timer.running = true;
+      timer.iv = setInterval(() => {
+        if (timer.left > 0) {
+          timer.left--;
+          const el = $('#t-disp');
+          if (el) el.textContent = `${nf(pad(Math.floor(timer.left / 60)))}:${nf(pad(timer.left % 60))}`;
+        } else {
+          clearInterval(timer.iv); timer.running = false; beepDone(); toast('زمان بخش تمام شد! آفرین 👏'); renderToday();
+        }
+      }, 1000);
+    }
+    return renderToday();
+  }
+  if (e.target.closest('#t-reset')) { clearInterval(timer.iv); timer.running = false; timer.left = timer.total; return renderToday(); }
+  handleLessonClicks(e, renderToday);
+});
+$('#view-today').addEventListener('input', handleNoteInput);
+
+function handleLessonClicks(e, rerender) {
+  const lt = e.target.closest('[data-ltog]');
+  if (lt) {
+    const [idStr, field] = lt.dataset.ltog.split(':');
+    const id = +idStr, st = getL(id);
+    st[field] = !st[field];
+    if (st[field]) touchStreak();
+    saveProg(); updateTopPill();
+    return rerender();
+  }
+  const ln = e.target.closest('[data-lnote]');
+  if (ln) {
+    const id = +ln.dataset.lnote;
+    openNoteId = openNoteId === id ? null : id;
+    return rerender();
+  }
+}
+function handleNoteInput(e) {
+  const nb = e.target.closest('[data-notebox]');
+  if (!nb) return;
+  const id = +nb.dataset.notebox, st = getL(id);
+  st.note = nb.value;
+  if (nb.value.trim()) st.n = true;
+  saveProg();
+}
+
+/* ================= View 2: All 191 Lessons ================= */
+function renderLessons() {
+  const nxt = nextUnwatched();
+  const curCh = B.chapterOf(nxt).id;
+  const q = lesQuery.trim().toLowerCase();
+  const chips = [
+    ['rem', `باقیمانده (${nf(191 - watchedCount())})`],
+    ['all', 'همه ۱۹۱ درس'],
+    ['done', `دیده‌شده (${nf(watchedCount())})`],
+    ['nodrill', 'نیازمند تمرین چارت']
+  ].map(([k, l]) => `<button class="chip ${lesFilter === k ? 'on' : ''}" data-lf="${k}">${l}</button>`).join('');
+
+  let html = `<input class="search" id="les-search" type="search" placeholder="جستجو در ۱۹۱ درس (مثلاً رنج، H2، MTR، حد ضرر، 55)..." value="${esc(lesQuery)}">
+    <div class="chips">${chips}</div>`;
+
+  let anyShown = false;
+  B.CHAPTERS.forEach(ch => {
+    const items = B.LESSONS.filter(l => {
+      if (l.chId !== ch.id) return false;
+      const st = prog[l.id] || {};
+      if (lesFilter === 'rem' && st.w) return false;
+      if (lesFilter === 'done' && !st.w) return false;
+      if (lesFilter === 'nodrill' && (!st.w || st.c)) return false;
+      if (q && !l.title.toLowerCase().includes(q) && !String(l.id).includes(q) && !(st.note || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    if (!items.length) return;
+    anyShown = true;
+    const chAll = B.LESSONS.filter(l => l.chId === ch.id);
+    const chDone = chAll.filter(l => prog[l.id] && prog[l.id].w).length;
+    const isOpen = ch.id === curCh || !!q;
+    html += `<details class="ch ${ch.id === curCh ? 'current' : ''}" ${isOpen ? 'open' : ''}>
+      <summary>
+        <span style="font-size:1.5em">${ch.icon}</span>
+        <div style="flex:1;min-width:0">
+          <b>${esc(ch.title)}</b>
+          <div class="muted small">درس ${nf(ch.from)} تا ${nf(ch.to)} · ${nf(chDone)} از ${nf(chAll.length)} دیده شده</div>
+          <div class="pbar light" style="margin-top:5px"><i style="width:${Math.round(100 * chDone / chAll.length)}%"></i></div>
+        </div>
+      </summary>
+      <div class="ch-body">
+        <div class="drill-box" style="margin-top:0"><b>📊 تمرین عملی این فصل:</b> ${esc(ch.practice)}</div>
+        ${items.map(l => renderLessonCard(l.id)).join('')}
+      </div>
+    </details>`;
+  });
+
+  if (!anyShown) html += `<div class="card muted" style="text-align:center">درسی با این فیلتر پیدا نشد.</div>`;
+  $('#view-lessons').innerHTML = html;
+}
+$('#view-lessons').addEventListener('input', e => {
+  if (e.target.id === 'les-search') { lesQuery = e.target.value; renderLessons(); const el = $('#les-search'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  else handleNoteInput(e);
+});
+$('#view-lessons').addEventListener('click', e => {
+  const f = e.target.closest('[data-lf]');
+  if (f) { lesFilter = f.dataset.lf; return renderLessons(); }
+  handleLessonClicks(e, renderLessons);
+});
+
+/* ================= View 3: Practice (Flashcards + Quiz + Method) ================= */
+function dueFlashcards() {
+  const today = dayKey();
+  return B.FLASHCARDS.filter(c => !fcMem[c.id] || fcMem[c.id].next <= today);
+}
+
+function renderPractice() {
+  let html = `<div class="subtabs">
+    <button data-psub="cards" class="${pracSub === 'cards' ? 'on' : ''}">🃏 فلش‌کارت (${nf(B.FLASHCARDS.length)})</button>
+    <button data-psub="quiz" class="${pracSub === 'quiz' ? 'on' : ''}">🎯 آزمون (${nf(B.QUIZ.length)})</button>
+    <button data-psub="guide" class="${pracSub === 'guide' ? 'on' : ''}">🧭 روش یادگیری</button>
+  </div>`;
+
+  if (pracSub === 'cards') {
+    const due = dueFlashcards();
+    const pool = fcDueOnly ? due : B.FLASHCARDS;
+    if (fcIdx >= pool.length) fcIdx = 0;
+    const cur = pool[fcIdx];
+    html += `<div class="chips">
+      <button class="chip ${!fcDueOnly ? 'on' : ''}" data-fcdue="0">همه مفاهیم البروکس (${nf(B.FLASHCARDS.length)})</button>
+      <button class="chip ${fcDueOnly ? 'on' : ''}" data-fcdue="1">🧠 مرور امروز (${nf(due.length)})</button>
+    </div>`;
+    if (!cur) {
+      html += `<div class="card" style="text-align:center;padding:28px">🎉 همه کارت‌های امروز مرور شدند!</div>`;
+    } else {
+      const box = (fcMem[cur.id] && fcMem[cur.id].box) || 0;
+      html += `<div style="display:flex;justify-content:space-between;margin-bottom:8px" class="small muted">
+        <span class="badge blue">جعبه حافظه ${nf(box)} از ۵</span>
+        <span>کارت ${nf(fcIdx + 1)} از ${nf(pool.length)}</span>
+      </div>
+      <div class="fcard" id="fc-box">
+        <div class="muted small">${fcFlipped ? 'توضیح کاربردی البروکس:' : 'برای دیدن توضیح روی کارت بزنید 👇'}</div>
+        <div class="fcard-en ltr">${esc(cur.en)}</div>
+        <div style="font-weight:700;color:var(--brand)">${esc(cur.fa)}</div>
+        ${fcFlipped ? `<div class="fcard-back">${esc(cur.body)}</div>` : ''}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="btn green" id="fc-ok">✅ مسلطم (مرور بعدی دیرتر)</button>
+        <button class="btn gold" id="fc-again">🔁 دوباره یادآوری کن</button>
+      </div>`;
+    }
+  } else if (pracSub === 'quiz') {
+    if (quizState.done) {
+      const pct = Math.round(quizState.score / B.QUIZ.length * 100);
+      html += `<div class="card" style="text-align:center;padding:24px">
+        <div style="font-size:3em">${pct >= 80 ? '🏆' : '📈'}</div>
+        <h2 style="margin:8px 0">نتیجه آزمون البروکس: ${nf(quizState.score)} از ${nf(B.QUIZ.length)} (${nf(pct)}٪)</h2>
+        <p class="muted small" style="margin-bottom:14px">${pct >= 80 ? 'عالی! درک بسیار خوبی از مفاهیم پرایس اکشن البروکس داری.' : 'خوبه! سوالاتی که اشتباه زدی را در فلش‌کارت مرور کن و دوباره بزن.'}</p>
+        <button class="btn primary big" id="q-restart">🔄 شروع دوباره آزمون</button>
+      </div>`;
+    } else {
+      const q = B.QUIZ[quizState.idx];
+      html += `<div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px" class="small muted">
+          <span class="badge">سؤال ${nf(quizState.idx + 1)} از ${nf(B.QUIZ.length)}</span>
+          <span>امتیاز: ${nf(quizState.score)}</span>
+        </div>
+        <h3 style="font-size:1.03em;margin-bottom:12px">${esc(q.q)}</h3>
+        ${q.opts.map((op, i) => {
+          let cls = 'qopt';
+          if (quizState.picked != null) {
+            if (i === q.ans) cls += ' good';
+            else if (i === quizState.picked) cls += ' bad';
+          }
+          return `<button class="${cls}" data-qopt="${i}">${esc(op)}</button>`;
+        }).join('')}
+        ${quizState.picked != null ? `
+          <div class="${quizState.picked === q.ans ? 'drill-box' : 'warn-box'}">
+            <b>${quizState.picked === q.ans ? '✅ درست!' : '💡 توضیح البروکس:'}</b> ${esc(q.why)}
+          </div>
+          <button class="btn primary big" id="q-next" style="margin-top:10px">${quizState.idx + 1 < B.QUIZ.length ? 'سؤال بعدی ←' : 'دیدن نتیجه نهایی'}</button>
+        ` : ''}
+      </div>`;
+    }
+  } else {
+    html += `<div class="card">
+      <h2 style="font-size:1.08em;margin-bottom:8px">🧭 فرمول طلایی ۴ مرحله‌ای مطالعه البروکس (چطور واقعاً یاد بگیریم؟)</h2>
+      <p class="small muted" style="margin-bottom:10px">مشکل ۹۰٪ کسانی که دوره ۱۹۱ ویدیویی البروکس را می‌بینند این است که مثل فیلم سینمایی پشت‌سرهم ویدیو می‌بینند و وقتی پای چارت می‌نشینند همه چیز یادشان می‌رود. این ۴ قانون را اجرا کن:</p>
+      <div class="drill-box"><b>۱. قانون حداکثر ۲ ویدیو در روز:</b> بیشتر از ۲ ویدیو نبین! اگر وقت اضافه داشتی، به‌جای ویدیوی سوم، روی چارت تمرین کن.</div>
+      <div class="drill-box"><b>۲. قانون ۳ خط طلایی (خلاصه‌نویسی):</b> کل هر ویدیو را فقط در ۳ خط کوتاه در کادر یادداشت همین برنامه بنویس: (الف) الگو چیست؟ (ب) کجا معتبر است؟ (ج) کجا تله است؟</div>
+      <div class="drill-box"><b>۳. قانون ۵ چارت واقعی (بلافاصله بعد از ویدیو):</b> تریدینگ‌ویو را باز کن (تایم‌فریم ۵ دقیقه یا ۱۵ دقیقه)، ۵ مثال از همان درس را پیدا کن و اسکرین‌شات یا یادداشت بگیر. چشم تو فقط این‌طوری یاد می‌گیرد!</div>
+      <div class="drill-box"><b>۴. روز ششم هر هفته = Bar-by-Bar Replay:</b> کندل‌ها را مخفی کن و کندل‌به‌کندل جلو برو؛ قبل از دیدن کندل بعدی بگو: Always In کجاست؟ رنج است یا کانال؟ معادله تریدر کجا مثبت است؟</div>
+      <div class="warn-box"><b>🔥 نکته مهم برای درس ۵۵ به بعد:</b> دقیقاً از درس ۵۵ (تریدینگ رنج، پولبک‌ها، MTR و مدیریت معامله) قلب پول‌ساز دوره شروع می‌شود! با این برنامه ۹۰ روزه، دقیقاً هر هفته ۱۱ ویدیو + ۱ روز ریپلی + ۱ روز استراحت داری تا بدون خستگی به تسلط واقعی برسی.</div>
+    </div>`;
+  }
+
+  $('#view-practice').innerHTML = html;
+}
+$('#view-practice').addEventListener('click', e => {
+  const ps = e.target.closest('[data-psub]'); if (ps) { pracSub = ps.dataset.psub; return renderPractice(); }
+  const fd = e.target.closest('[data-fcdue]'); if (fd) { fcDueOnly = fd.dataset.fcdue === '1'; fcIdx = 0; fcFlipped = false; return renderPractice(); }
+  if (e.target.closest('#fc-box')) { fcFlipped = !fcFlipped; return renderPractice(); }
+  if (e.target.closest('#fc-ok') || e.target.closest('#fc-again')) {
+    const pool = fcDueOnly ? dueFlashcards() : B.FLASHCARDS;
+    const cur = pool[fcIdx]; if (!cur) return;
+    const ok = !!e.target.closest('#fc-ok');
+    const curBox = (fcMem[cur.id] && fcMem[cur.id].box) || 0;
+    const ivs = [1, 3, 7, 14, 30];
+    const box = ok ? Math.min(5, curBox + 1) : 1;
+    fcMem[cur.id] = { box, next: daysFromNow(ivs[box - 1]) };
+    saveFc(); touchStreak();
+    fcFlipped = false;
+    const nextPool = fcDueOnly ? dueFlashcards() : B.FLASHCARDS;
+    fcIdx = nextPool.length ? (fcIdx + 1) % nextPool.length : 0;
+    toast(ok ? `عالی! مرور بعدی ${nf(ivs[box - 1])} روز دیگر` : 'فردا دوباره یادآوری می‌شود');
+    return renderPractice();
+  }
+  const qo = e.target.closest('[data-qopt]');
+  if (qo && quizState.picked == null) {
+    const i = +qo.dataset.qopt;
+    quizState.picked = i;
+    if (i === B.QUIZ[quizState.idx].ans) quizState.score++;
+    return renderPractice();
+  }
+  if (e.target.closest('#q-next')) {
+    quizState.picked = null;
+    if (quizState.idx + 1 < B.QUIZ.length) quizState.idx++;
+    else { quizState.done = true; touchStreak(); }
+    return renderPractice();
+  }
+  if (e.target.closest('#q-restart')) { quizState = { idx: 0, picked: null, score: 0, done: false }; return renderPractice(); }
+});
+
+/* ================= View 4: Trader's Toolkit (Equation Calc + Checklist) ================= */
+function renderTools() {
+  const p = calcState.prob / 100;
+  const rsk = Math.max(0.1, +calcState.risk || 1);
+  const rew = Math.max(0.1, +calcState.reward || 1);
+  const ev = p * rew - (1 - p) * rsk;
+  const minP = Math.round((rsk / (rsk + rew)) * 100);
+  const rr = (rew / rsk).toFixed(2);
+  const pos = ev > 0;
+
+  const checkedCount = B.CHECKLIST.filter(c => checklist[c.id]).length;
+
+  $('#view-tools').innerHTML = `
+  <div class="card">
+    <h2 style="font-size:1.08em;margin-bottom:4px">🧮 ماشین‌حساب معادله تریدر البروکس</h2>
+    <p class="small muted">قانون ریاضی البروکس: <span class="ltr">P × Reward &gt; (1 - P) × Risk</span></p>
+    <div class="chips" style="margin-top:10px">
+      <button class="chip" data-cpre="40:20:40">سوئینگ MTR (۴۰٪ · ۱:۲)</button>
+      <button class="chip" data-cpre="60:20:20">اسکلپ ۱:۱ (۶۰٪)</button>
+      <button class="chip" data-cpre="70:30:20">اسکلپ احتمال بالا (۷۰٪)</button>
+    </div>
+    <div class="field" style="margin-top:6px">
+      <label>احتمال موفقیت معامله (Probability): <b style="color:var(--brand)">${nf(calcState.prob)}٪</b></label>
+      <input type="range" id="c-prob" min="20" max="85" step="5" value="${calcState.prob}" style="accent-color:var(--brand)">
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label>ریسک / فاصله استاپ (دلار یا پیپ)</label><input type="number" id="c-risk" min="1" value="${calcState.risk}"></div>
+      <div class="field"><label>ریوارد / فاصله تارگت</label><input type="number" id="c-rew" min="1" value="${calcState.reward}"></div>
+    </div>
+    <div class="eq-res ${pos ? 'pos' : 'neg'}">
+      <div style="font-size:1.15em;font-weight:800">${pos ? '✅ معادله تریدر مثبت است!' : '❌ معادله منفی — ورود ممنوع!'}</div>
+      <div class="small" style="margin-top:6px">
+        ارزش انتظاری هر معامله: <b class="ltr">${ev >= 0 ? '+' : ''}${ev.toFixed(2)}</b> | نسبت R:R: <b class="ltr">1 : ${rr}</b><br>
+        حداقل احتمال برد لازم برای سر‌به‌سر شدن: <b>${nf(minP)}٪</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="font-size:1.08em">✅ چک‌لیست قبل از ورود به معامله</h2>
+      <span class="badge ${checkedCount === B.CHECKLIST.length ? 'green' : 'gold'}">${nf(checkedCount)} از ${nf(B.CHECKLIST.length)}</span>
+    </div>
+    ${B.CHECKLIST.map(c => `<label class="chk-row">
+      <input type="checkbox" data-chk="${c.id}" ${checklist[c.id] ? 'checked' : ''}>
+      <span class="small">${esc(c.text)}</span>
+    </label>`).join('')}
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <span class="small ${checkedCount === B.CHECKLIST.length ? '' : 'muted'}" style="font-weight:700">${checkedCount === B.CHECKLIST.length ? '🚀 همه شرایط البروکس تایید شد!' : 'قبل از کلیک روی Buy/Sell هر ۷ مورد را چک کن.'}</span>
+      <button class="btn sm" id="chk-reset">پاک کردن</button>
+    </div>
+  </div>`;
+}
+$('#view-tools').addEventListener('input', e => {
+  if (e.target.id === 'c-prob') { calcState.prob = +e.target.value; renderTools(); }
+  if (e.target.id === 'c-risk') { calcState.risk = +e.target.value; renderTools(); }
+  if (e.target.id === 'c-rew') { calcState.reward = +e.target.value; renderTools(); }
+});
+$('#view-tools').addEventListener('change', e => {
+  const c = e.target.closest('[data-chk]');
+  if (c) { checklist[c.dataset.chk] = c.checked; saveChecklist(); renderTools(); }
+});
+$('#view-tools').addEventListener('click', e => {
+  const pre = e.target.closest('[data-cpre]');
+  if (pre) { const [p, r, w] = pre.dataset.cpre.split(':').map(Number); calcState = { prob: p, risk: r, reward: w }; return renderTools(); }
+  if (e.target.closest('#chk-reset')) { checklist = {}; saveChecklist(); return renderTools(); }
+});
+
+/* ================= View 5: Journal & Backup ================= */
+function renderJournal() {
+  const setups = ['تریدینگ رنج (BLSH)', 'پولبک H2 / L2', 'برگشت روند (MTR)', 'الگوی وج (Wedge)', 'بریک‌اوت و فالو ترو', 'کانال تنگ', 'برگشت بازگشایی (OR)', 'Bar-by-Bar Replay'];
+  let html = `<div class="card">
+    <h2 style="font-size:1.08em;margin-bottom:8px">📓 ثبت تمرین چارت و ریپلی امروز</h2>
+    <div class="calc-grid">
+      <div class="field"><label>شماره درس</label><input type="number" id="j-les" min="1" max="191" value="${nextUnwatched()}"></div>
+      <div class="field"><label>تعداد چارت بررسی‌شده</label><input type="number" id="j-cnt" min="1" max="100" value="5"></div>
+    </div>
+    <div class="calc-grid">
+      <div class="field"><label>مبحث / ستاپ تمرین‌شده</label><select id="j-setup">${setups.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></div>
+      <div class="field"><label>انضباط و تمرکز (۱ تا ۵)</label><select id="j-rate"><option value="5">⭐⭐⭐⭐⭐ عالی</option><option value="4" selected>⭐⭐⭐⭐ خوب</option><option value="3">⭐⭐⭐ متوسط</option><option value="2">⭐⭐ نیاز به تمرکز بیشتر</option></select></div>
+    </div>
+    <div class="field" style="margin-top:8px"><label>مهم‌ترین درس یا اشتباهی که روی چارت دیدم</label><textarea id="j-note" rows="2" placeholder="مثلاً: در سقف رنج کندل سبز بزرگ دیدم ولی وارد نشدم و واقعاً تله گاوها بود..."></textarea></div>
+    <button class="btn primary big" id="j-add" style="margin-top:10px">💾 ثبت در ژورنال</button>
+  </div>`;
+
+  html += `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <b>سوابق تمرین‌ها (${nf(journal.length)} جلسه)</b>
+      <span class="badge green">کل چارت‌ها: ${nf(totalChartsLogged())}</span>
+    </div>`;
+  if (!journal.length) html += `<p class="small muted">هنوز تمرینی ثبت نشده. اولین تمرین ۵ چارتت را همین بالا ثبت کن!</p>`;
+  journal.slice().reverse().slice(0, 30).forEach(j => {
+    html += `<div class="j-row">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b>درس ${nf(j.lesson)} · ${esc(j.setup)}</b>
+        <span class="small">${'⭐'.repeat(j.rating || 4)} <button class="btn sm danger" data-jdel="${j.id}" style="padding:2px 7px">🗑</button></span>
+      </div>
+      <div class="small muted">${new Date(j.date).toLocaleDateString('fa-IR')} · ${nf(j.charts)} چارت علامت‌گذاری شد</div>
+      ${j.note ? `<div class="small" style="margin-top:4px">${esc(j.note)}</div>` : ''}
+    </div>`;
+  });
+  html += `</div>`;
+
+  // Plan start date & Backup / Restore
+  html += `<div class="card">
+    <h3 style="font-size:1em;margin-bottom:8px">⚙️ تنظیمات برنامه و پشتیبان‌گیری (Backup)</h3>
+    <div class="field" style="margin-bottom:10px">
+      <label>تاریخ شروع برنامه ۹۰ روزه (برای محاسبه تاریخ پایان)</label>
+      <input type="date" id="m-start" value="${esc(meta.startDate)}">
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn sm soft" id="bk-export">⬇️ ذخیره فایل پشتیبان (JSON)</button>
+      <label class="btn sm" style="cursor:pointer">⬆️ بازیابی پشتیبان<input type="file" id="bk-import" accept=".json" class="hidden"></label>
+      <button class="btn sm danger" id="bk-reset">↺ بازگشت به درس ۵۵</button>
+    </div>
+    <p class="small muted" style="margin-top:8px">پیشنهاد می‌شود هفته‌ای یک بار دکمه «ذخیره فایل پشتیبان» را بزنید تا یادداشت‌ها و پیشرفت ۳ ماهه‌تان همیشه ایمن بماند.</p>
+  </div>`;
+
+  $('#view-journal').innerHTML = html;
+}
+$('#view-journal').addEventListener('click', e => {
+  if (e.target.closest('#j-add')) {
+    const entry = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      lesson: +$('#j-les').value || nextUnwatched(),
+      charts: +$('#j-cnt').value || 5,
+      setup: $('#j-setup').value,
+      rating: +$('#j-rate').value || 4,
+      note: $('#j-note').value.trim()
+    };
+    journal.push(entry); saveJournal(); touchStreak();
+    toast('تمرین در ژورنال ثبت شد!');
+    return renderJournal();
+  }
+  const jd = e.target.closest('[data-jdel]');
+  if (jd) { journal = journal.filter(x => String(x.id) !== jd.dataset.jdel); saveJournal(); return renderJournal(); }
+  if (e.target.closest('#bk-export')) {
+    const blob = new Blob([JSON.stringify({ prog, meta, fcMem, journal, checklist }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `al-brooks-backup-${dayKey()}.json`; a.click();
+    toast('فایل پشتیبان دانلود شد');
+  }
+  if (e.target.closest('#bk-reset')) {
+    if (!confirm('همه پیشرفت‌ها پاک شود و برنامه دوباره از درس ۵۵ شروع شود؟')) return;
+    prog = {}; for (let i = 1; i <= 54; i++) prog[i] = { w: true, n: false, c: false, note: '' };
+    meta = { startDate: dayKey(), streak: 0, lastActive: '', activeDay: 1 };
+    fcMem = {}; journal = []; checklist = {};
+    saveProg(); saveMeta(); saveFc(); saveJournal(); saveChecklist();
+    toast('برنامه به درس ۵۵ بازنشانی شد');
+    showView('today');
+  }
+});
+$('#view-journal').addEventListener('change', e => {
+  if (e.target.id === 'm-start' && e.target.value) { meta.startDate = e.target.value; saveMeta(); toast('تاریخ شروع ذخیره شد'); }
+  if (e.target.id === 'bk-import' && e.target.files[0]) {
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(r.result);
+        if (d.prog) prog = d.prog; if (d.meta) meta = d.meta; if (d.fcMem) fcMem = d.fcMem; if (d.journal) journal = d.journal; if (d.checklist) checklist = d.checklist;
+        saveProg(); saveMeta(); saveFc(); saveJournal(); saveChecklist();
+        toast('پشتیبان با موفقیت بازیابی شد!'); renderJournal();
+      } catch (err) { toast('فایل پشتیبان معتبر نیست'); }
+    };
+    r.readAsText(e.target.files[0]);
+  }
+});
+
+/* ================= Init ================= */
+updateTopPill();
+renderToday();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
